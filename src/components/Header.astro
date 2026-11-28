@@ -1,0 +1,183 @@
+---
+import { Menu } from 'lucide-astro';
+import {
+  ACADEMY,
+  DEFAULT_WHATSAPP_MESSAGE,
+  buildWhatsAppUrl,
+} from '../data/academy';
+import BrandLogo from './BrandLogo.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const navLinks = [
+  { href: '#beneficios', label: 'Beneficios' },
+  { href: '#profesor', label: 'Profesor' },
+  { href: '#estilos', label: 'Estilos' },
+  { href: '#horarios', label: 'Horarios' },
+  { href: '#preguntas', label: 'Preguntas' },
+  { href: '#ubicacion', label: 'Ubicación' },
+];
+
+const primaryWhatsappUrl = buildWhatsAppUrl(
+  ACADEMY.phones[0].e164,
+  DEFAULT_WHATSAPP_MESSAGE
+);
+---
+
+<header
+  id="site-header"
+  class="site-header sticky top-0 z-40 border-b border-sky-100/90 bg-white/95 backdrop-blur-md shadow-xs"
+>
+  <div class="header-inner mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a
+      href="#inicio"
+      class="inline-flex items-center rounded-lg"
+      aria-label={`Inicio — ${ACADEMY.fullName}`}
+    >
+      <BrandLogo variant="dark" />
+    </a>
+
+    <nav class="site-nav flex items-center" aria-label="Navegación principal">
+      <button
+        class="menu-button inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2 text-sm font-semibold text-brand-navy transition hover:bg-sky-100"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+        aria-expanded="false"
+      >
+        <Menu class="h-5 w-5 shrink-0 text-brand-blue" aria-hidden="true" />
+        <span>Menú</span>
+      </button>
+
+      <ul
+        id="site-menu"
+        class="site-menu rounded-2xl border border-sky-100 bg-white p-3 shadow-2xl gap-1"
+        popover="auto"
+      >
+        {
+          navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="nav-link block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-sky-50 hover:text-brand-blue whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav-cta-item pt-2">
+          <a
+            href={primaryWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 whitespace-nowrap"
+          >
+            <WhatsAppIcon class="h-4 w-4 shrink-0" />
+            <span>Inscribirme</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header.is-wide .nav-cta-item {
+    padding-top: 0;
+    padding-inline-start: 0.5rem;
+  }
+
+  .site-header.is-wide .nav-link {
+    padding-block: 0.5rem;
+    padding-inline: 0.875rem;
+  }
+</style>
+
+<script>
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('@oddbird/popover-polyfill');
+  }
+
+  const header = document.getElementById('site-header');
+  const inner = header?.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const menuButton = header?.querySelector('.menu-button');
+
+  if (header && inner && menu && menuButton) {
+    let lastCollapsedWidth = 0;
+
+    const isMenuOpen = () =>
+      menu.matches(':popover-open') || menu.classList.contains(':popover-open');
+
+    const updateLayout = () => {
+      const currentlyWide = header.classList.contains('is-wide');
+      const currentHeaderWidth = header.getBoundingClientRect().width;
+
+      if (!currentlyWide && currentHeaderWidth <= lastCollapsedWidth) {
+        return;
+      }
+
+      const wasOpen = !currentlyWide && isMenuOpen();
+
+      header.classList.add('is-measuring');
+      header.classList.add('is-wide');
+      menu.removeAttribute('popover');
+
+      const fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
+
+      if (fitsInline) {
+        menuButton.setAttribute('aria-expanded', 'false');
+      } else {
+        header.classList.remove('is-wide');
+        menu.setAttribute('popover', 'auto');
+        lastCollapsedWidth = currentHeaderWidth;
+
+        if (wasOpen && typeof menu.showPopover === 'function') {
+          try {
+            menu.showPopover();
+          } catch {
+            // Ignore if polyfill has not upgraded yet
+          }
+        }
+      }
+
+      requestAnimationFrame(() => {
+        header.classList.remove('is-measuring');
+      });
+    };
+
+    menu.addEventListener('toggle', (event) => {
+      const newState = (event as ToggleEvent).newState;
+      menuButton.setAttribute('aria-expanded', String(newState === 'open'));
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!header.classList.contains('is-wide') && typeof menu.hidePopover === 'function') {
+          try {
+            menu.hidePopover();
+          } catch {
+            // Ignore if already closed
+          }
+        }
+      });
+    });
+
+    const resizeObserver = new ResizeObserver(() => {
+      updateLayout();
+    });
+
+    resizeObserver.observe(header);
+    resizeObserver.observe(menu);
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        lastCollapsedWidth = 0;
+        updateLayout();
+      });
+    }
+
+    updateLayout();
+  }
+</script>

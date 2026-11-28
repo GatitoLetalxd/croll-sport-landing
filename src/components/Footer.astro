@@ -1,0 +1,71 @@
+---
+import { MapPin, Phone } from 'lucide-astro';
+import { ACADEMY } from '../data/academy';
+import BrandLogo from './BrandLogo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-brand-navy text-sky-100">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+      <div>
+        <BrandLogo variant="light" eager={false} />
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-sky-200">
+          {ACADEMY.fullName} — {ACADEMY.season}, bajo la dirección del{' '}
+          <strong class="text-white">{ACADEMY.director}</strong>.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-brand-sun">
+          Navegación rápida
+        </h3>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#beneficios" class="hover:text-white transition">Beneficios</a></li>
+          <li><a href="#profesor" class="hover:text-white transition">Nuestro profesor</a></li>
+          <li><a href="#estilos" class="hover:text-white transition">Guía de estilos</a></li>
+          <li><a href="#horarios" class="hover:text-white transition">Horarios y turnos</a></li>
+          <li><a href="#preinscripcion" class="hover:text-white transition">Preinscripción</a></li>
+          <li><a href="#natacion" class="hover:text-white transition">Beneficios de la natación</a></li>
+          <li><a href="#preguntas" class="hover:text-white transition">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-brand-sun">
+          Informes y ubicación
+        </h3>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          <li class="flex items-start gap-2.5">
+            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-brand-aqua" aria-hidden="true" />
+            <span>{ACADEMY.location.short} ({ACADEMY.location.district})</span>
+          </li>
+          {
+            ACADEMY.phones.map((phone) => (
+              <li class="flex items-center gap-2.5">
+                <Phone class="h-4 w-4 shrink-0 text-brand-aqua" aria-hidden="true" />
+                <a
+                  href={`tel:+${phone.e164}`}
+                  class="font-semibold text-white hover:underline"
+                >
+                  {phone.display}
+                </a>
+              </li>
+            ))
+          }
+          <li class="pt-1 text-xs text-sky-300">
+            Inicio: {ACADEMY.startDateDisplay} · {ACADEMY.days}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/15 pt-6 text-xs text-sky-300 sm:flex-row">
+      <p>
+        © {year} {ACADEMY.fullName}. Todos los derechos reservados.
+      </p>
+      <p>Temporada {ACADEMY.season} · {ACADEMY.location.short}</p>
+    </div>
+  </div>
+</footer>

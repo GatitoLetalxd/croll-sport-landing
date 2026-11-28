@@ -1,0 +1,24 @@
+---
+import {
+  ACADEMY,
+  DEFAULT_WHATSAPP_MESSAGE,
+  buildWhatsAppUrl,
+} from '../data/academy';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const waUrl = buildWhatsAppUrl(
+  ACADEMY.phones[0].e164,
+  DEFAULT_WHATSAPP_MESSAGE
+);
+---
+
+<a
+  href={waUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Consultar vacantes por WhatsApp"
+  class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2.5 rounded-full bg-emerald-600 px-4 py-3.5 text-sm font-bold text-white shadow-xl shadow-emerald-950/30 ring-2 ring-white/80 transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+>
+  <WhatsAppIcon class="h-6 w-6 shrink-0" />
+  <span class="hidden sm:inline">Informes por WhatsApp</span>
+</a>

@@ -1,0 +1,247 @@
+---
+import { Image } from 'astro:assets';
+import {
+  Users,
+  Target,
+  Layers,
+  ShieldCheck,
+  Award,
+  ThermometerSun,
+  Waves,
+  CheckCircle2,
+} from 'lucide-astro';
+import { ACADEMY } from '../data/academy';
+import SwimDecor from './SwimDecor.astro';
+import smallGroupsImg from '../assets/images/small-groups-training.webp';
+import safetyPoolImg from '../assets/images/safety-pool.webp';
+
+const iconMap = {
+  users: Users,
+  target: Target,
+  layers: Layers,
+  shield: ShieldCheck,
+  award: Award,
+  thermometer: ThermometerSun,
+} as const;
+
+const lanes = [
+  {
+    lane: 'Carril 1',
+    stage: 'Iniciación y confianza',
+    detail: 'Adaptación alegre y sin miedo',
+    accent: 'bg-brand-sun text-brand-navy',
+  },
+  {
+    lane: 'Carril 2',
+    stage: 'Flotación y respiración',
+    detail: 'Soltura y control en el agua',
+    accent: 'bg-sky-300 text-brand-navy',
+  },
+  {
+    lane: 'Carril 3',
+    stage: 'Técnica y estilo libre',
+    detail: 'Brazada y patada con ritmo',
+    accent: 'bg-emerald-300 text-brand-navy',
+  },
+];
+
+const safetyPillars = [
+  {
+    title: 'Vigilancia continua',
+    detail: 'Cuidado constante dentro y fuera del agua.',
+  },
+  {
+    title: 'Cupos limitados',
+    detail: 'Grupos reducidos para atención cercana.',
+  },
+  {
+    title: 'Avance a su ritmo',
+    detail: 'Ejercicios según edad y confianza.',
+  },
+  {
+    title: 'Dirección experta',
+    detail: `Guiado por el ${ACADEMY.director}.`,
+  },
+];
+---
+
+<section id="beneficios" class="relative overflow-x-clip py-16 sm:py-24">
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+    <SwimDecor
+      variant="kickboard"
+      class="hidden lg:block absolute top-0 left-4 w-20 opacity-90 -rotate-12"
+    />
+    <SwimDecor
+      variant="lifebuoy"
+      class="hidden lg:block absolute top-0 right-4 w-24 opacity-90"
+    />
+    <div class="mx-auto max-w-3xl text-center reveal-on-scroll">
+      <span class="inline-flex items-center rounded-full bg-sky-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-blue">
+        ¿Por qué elegir {ACADEMY.brandName}?
+      </span>
+      <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
+        Nuestros beneficios para un verano inolvidable
+      </h2>
+      <p class="mt-3 text-base text-slate-600 sm:text-lg">
+        Diversión, técnica y cuidado real en cada hora de clase.
+      </p>
+    </div>
+
+    <!-- Tier 1: Symmetric 3x2 core benefits grid -->
+    <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        ACADEMY.benefits.map((benefit, index) => {
+          const Icon = iconMap[benefit.icon];
+          return (
+            <article class="reveal-on-scroll flex h-full flex-col rounded-2xl border border-sky-100 bg-white p-5 shadow-xs transition hover:border-sky-300 hover:shadow-md">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-navy to-brand-blue text-brand-sun shadow-sm">
+                  <Icon class="h-5 w-5" aria-hidden="true" />
+                </div>
+                <span class="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-bold tracking-wider text-sky-700 ring-1 ring-sky-100">
+                  0{index + 1}
+                </span>
+              </div>
+              <h3 class="mt-3.5 font-display text-lg font-extrabold leading-snug text-brand-navy">
+                {benefit.title}
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                {benefit.description}
+              </p>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Tier 2: Matched 50/50 visual showcase -->
+    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
+      <!-- Left Card: 3 coaches / 3 pool lanes -->
+      <article class="reveal-on-scroll flex flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-brand-navy via-[#0a3c74] to-brand-blue text-white shadow-xl">
+        <div class="relative overflow-hidden">
+          <Image
+            src={smallGroupsImg}
+            alt="Tres profesores enseñando a grupos reducidos con tablas en piscina techada y soleada"
+            format="webp"
+            widths={[480, 800, 1024]}
+            sizes="(max-width: 1024px) 100vw, 48vw"
+            loading="lazy"
+            class="aspect-16/9 w-full object-cover"
+          />
+          <div class="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-navy/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-sun ring-1 ring-brand-sun/40 backdrop-blur-xs">
+              <Waves class="h-3.5 w-3.5" aria-hidden="true" />
+              Organización en piscina
+            </span>
+            <span class="rounded-full bg-brand-navy/85 px-3 py-1 text-xs font-semibold text-sky-100 backdrop-blur-xs">
+              Por cada turno
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+          <div>
+            <h3 class="font-display text-2xl font-extrabold leading-snug text-white">
+              Así organizamos los 3 profesores por turno
+            </h3>
+            <p class="mt-1.5 text-sm text-sky-100">
+              Cada carril tiene su nivel para aprender más y esperar menos.
+            </p>
+
+            <div class="mt-4 overflow-hidden rounded-2xl border border-sky-300/30 bg-[#052345]/80">
+              {
+                lanes.map((item, idx) => (
+                  <div
+                    class:list={[
+                      'flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between',
+                      idx < lanes.length - 1 && 'border-b-2 border-dashed border-sky-300/35',
+                    ]}
+                  >
+                    <div class="flex items-start gap-3">
+                      <span
+                        class={`mt-0.5 inline-flex shrink-0 items-center rounded-lg px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide ${item.accent}`}
+                      >
+                        {item.lane}
+                      </span>
+                      <div>
+                        <p class="font-display text-sm font-bold text-white sm:text-base">
+                          {item.stage}
+                        </p>
+                        <p class="text-xs text-sky-200">{item.detail}</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 sm:flex-col sm:items-end sm:gap-0.5">
+                      <span class="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-bold text-brand-sun">
+                        1 profesor dedicado
+                      </span>
+                      <span class="text-[11px] font-medium text-sky-200">
+                        Grupo reducido
+                      </span>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <p class="mt-5 flex items-center gap-2 border-t border-white/15 pt-4 text-xs font-semibold text-sky-200">
+            <CheckCircle2 class="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+            <span>Supervisión simultánea en los 3 carriles · {ACADEMY.days}</span>
+          </p>
+        </div>
+      </article>
+
+      <!-- Right Card: Permanent safety 2x2 assurance grid -->
+      <article class="reveal-on-scroll flex flex-col overflow-hidden rounded-3xl border border-sky-200 bg-white shadow-sm">
+        <div class="relative overflow-hidden">
+          <Image
+            src={safetyPoolImg}
+            alt="Piscina temperada limpia con carriles delimitados, tablas y salvavidas de seguridad"
+            format="webp"
+            widths={[480, 800, 1024]}
+            sizes="(max-width: 1024px) 100vw, 48vw"
+            loading="lazy"
+            class="aspect-16/9 w-full object-cover"
+          />
+          <div class="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300 ring-1 ring-emerald-400/35 backdrop-blur-xs">
+              <ShieldCheck class="h-3.5 w-3.5" aria-hidden="true" />
+              Seguridad garantizada
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+          <div>
+            <h3 class="font-display text-2xl font-extrabold leading-snug text-brand-navy">
+              Compromiso de seguridad permanente
+            </h3>
+            <p class="mt-1.5 text-sm text-slate-600">
+              Piscina temperada y atención cercana para disfrutar sin preocupaciones.
+            </p>
+
+            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {
+                safetyPillars.map((pillar) => (
+                  <div class="rounded-2xl border border-sky-100 bg-sky-50/75 p-4">
+                    <p class="font-display text-sm font-extrabold text-brand-navy">
+                      {pillar.title}
+                    </p>
+                    <p class="mt-1 text-xs leading-relaxed text-slate-600">
+                      {pillar.detail}
+                    </p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <p class="mt-5 flex items-center gap-2 border-t border-sky-100 pt-4 text-xs font-semibold text-brand-blue">
+            <ShieldCheck class="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+            <span>{ACADEMY.poolFeature} · {ACADEMY.location.short}</span>
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

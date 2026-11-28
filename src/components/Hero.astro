@@ -1,0 +1,264 @@
+---
+import { Image } from 'astro:assets';
+import { Calendar, Clock, Sparkles, ArrowRight } from 'lucide-astro';
+import heroPoolImg from '../assets/images/hero-pool.webp';
+import {
+  ACADEMY,
+  DEFAULT_WHATSAPP_MESSAGE,
+  buildWhatsAppUrl,
+} from '../data/academy';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import SwimDecor from './SwimDecor.astro';
+
+const primaryWhatsappUrl = buildWhatsAppUrl(
+  ACADEMY.phones[0].e164,
+  DEFAULT_WHATSAPP_MESSAGE
+);
+---
+
+<section
+  id="inicio"
+  class="relative overflow-hidden bg-gradient-to-br from-[#062244] via-brand-navy to-[#03568a] pb-20 pt-10 text-white sm:pb-28 sm:pt-14"
+>
+  <!-- Subtle aquatic radial highlights -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-28 -right-24 h-96 w-96 rounded-full bg-brand-aqua/20 blur-3xl"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-10 -left-24 h-80 w-80 rounded-full bg-sky-400/15 blur-3xl"
+  ></div>
+  <SwimDecor
+    variant="bubbles"
+    class="absolute bottom-14 left-4 z-0 h-36 w-20 opacity-85 sm:left-10"
+  />
+  <SwimDecor
+    variant="bubbles"
+    class="hidden md:block absolute top-10 right-8 z-0 h-40 w-24 opacity-80"
+  />
+  <SwimDecor
+    variant="goggles"
+    class="hidden 2xl:block absolute top-14 left-10 z-0 w-28 opacity-90 -rotate-12"
+  />
+
+  <div class="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-6">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-sun px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-brand-navy shadow-sm">
+          <Calendar class="h-3.5 w-3.5" aria-hidden="true" />
+          {ACADEMY.season} · Inicio: {ACADEMY.startDateShort}
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-coral px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-white"></span>
+          </span>
+          {ACADEMY.urgencyBadge}
+        </span>
+        <span class="inline-flex items-center rounded-full bg-sky-400/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-100 ring-1 ring-sky-300/40">
+          Piscina temperada
+        </span>
+      </div>
+
+      <h1 class="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
+        ¡Este verano aprenden a nadar{' '}
+        <span class="text-brand-sun">felices y seguros</span>!
+      </h1>
+
+      <p class="mt-4 max-w-xl text-base leading-relaxed text-sky-100 sm:text-lg">
+        En <strong class="text-white">piscina temperada</strong>, con grupos
+        reducidos y <strong class="text-white">3 profesores por turno</strong>{' '}
+        junto al <strong class="text-white">{ACADEMY.director}</strong> en{' '}
+        <strong class="text-white">{ACADEMY.location.short}</strong>.
+      </p>
+
+      <!-- Live countdown widget -->
+      <div
+        id="season-countdown"
+        data-target={ACADEMY.startDateIso}
+        class="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm max-w-md"
+        aria-label="Cuenta regresiva para el inicio de clases"
+      >
+        <p class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-200">
+          <Clock class="h-3.5 w-3.5 text-brand-sun" aria-hidden="true" />
+          <span>Faltan para el inicio · {ACADEMY.startDateDisplay}</span>
+        </p>
+        <div
+          id="countdown-grid"
+          class="mt-2.5 grid grid-cols-4 gap-2 text-center"
+        >
+          <div class="rounded-xl bg-brand-navy/60 px-2 py-2 border border-white/10">
+            <span
+              data-unit="days"
+              class="block font-display text-xl font-extrabold tabular-nums text-white sm:text-2xl"
+            >
+              --
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-sky-200">
+              Días
+            </span>
+          </div>
+          <div class="rounded-xl bg-brand-navy/60 px-2 py-2 border border-white/10">
+            <span
+              data-unit="hours"
+              class="block font-display text-xl font-extrabold tabular-nums text-white sm:text-2xl"
+            >
+              --
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-sky-200">
+              Horas
+            </span>
+          </div>
+          <div class="rounded-xl bg-brand-navy/60 px-2 py-2 border border-white/10">
+            <span
+              data-unit="minutes"
+              class="block font-display text-xl font-extrabold tabular-nums text-white sm:text-2xl"
+            >
+              --
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-sky-200">
+              Min
+            </span>
+          </div>
+          <div class="rounded-xl bg-brand-navy/60 px-2 py-2 border border-white/10">
+            <span
+              data-unit="seconds"
+              class="block font-display text-xl font-extrabold tabular-nums text-brand-sun sm:text-2xl"
+            >
+              --
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-sky-200">
+              Seg
+            </span>
+          </div>
+        </div>
+        <p
+          id="countdown-started"
+          hidden
+          class="mt-2 text-sm font-bold text-brand-sun"
+        >
+          ¡Temporada {ACADEMY.season} en marcha! Aún puedes consultar vacantes disponibles.
+        </p>
+      </div>
+
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a
+          href={primaryWhatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-emerald-500 px-6 py-4 text-base font-extrabold text-white shadow-xl shadow-emerald-950/30 transition hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-sun"
+        >
+          <WhatsAppIcon class="h-5 w-5 shrink-0" />
+          <span>Reservar por WhatsApp</span>
+        </a>
+        <a
+          href="#horarios"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-4 text-base font-bold text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <span>Ver horarios</span>
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <div class="relative mx-auto max-w-xl lg:max-w-none">
+        <div class="overflow-hidden rounded-3xl border-4 border-white/20 bg-brand-navy shadow-2xl shadow-sky-950/50">
+          <Image
+            src={heroPoolImg}
+            alt="Niños sonriendo y practicando natación en piscina cristalina de Academia Croll Sport"
+            format="webp"
+            widths={[640, 1024, 1600]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            fetchpriority="high"
+            loading="eager"
+            class="aspect-16/10 w-full object-cover sm:aspect-16/9"
+          />
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:absolute sm:-bottom-5 sm:left-5 sm:right-5 sm:mt-0">
+          <div class="rounded-2xl border border-sky-100 bg-white/95 px-4 py-3 text-brand-navy shadow-lg backdrop-blur-sm">
+            <p class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-blue">
+              <Sparkles class="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+              Atención cercana
+            </p>
+            <p class="mt-0.5 font-display text-sm font-extrabold sm:text-base">
+              3 profesores por turno
+            </p>
+          </div>
+          <div class="rounded-2xl border border-sky-100 bg-white/95 px-4 py-3 text-brand-navy shadow-lg backdrop-blur-sm">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-blue">
+              Piscina temperada
+            </p>
+            <p class="mt-0.5 font-display text-sm font-extrabold sm:text-base">
+              Mar · Jue · Sábados
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean wave divider -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 bottom-0 translate-y-px text-[#f8fbff]"
+  >
+    <svg
+      viewBox="0 0 1440 72"
+      fill="none"
+      preserveAspectRatio="none"
+      class="h-10 w-full sm:h-14"
+    >
+      <path
+        d="M0 32C240 68 480 68 720 36C960 4 1200 4 1440 36V72H0V32Z"
+        fill="currentColor"
+      />
+    </svg>
+  </div>
+</section>
+
+<script>
+  const container = document.getElementById('season-countdown');
+  const grid = document.getElementById('countdown-grid');
+  const startedBanner = document.getElementById('countdown-started');
+
+  if (container && grid && startedBanner) {
+    const targetIso = container.dataset.target || '2027-01-05T09:00:00-05:00';
+    const targetTime = new Date(targetIso).getTime();
+
+    const daysEl = grid.querySelector('[data-unit="days"]');
+    const hoursEl = grid.querySelector('[data-unit="hours"]');
+    const minutesEl = grid.querySelector('[data-unit="minutes"]');
+    const secondsEl = grid.querySelector('[data-unit="seconds"]');
+
+    const pad = (value: number) => String(value).padStart(2, '0');
+
+    const updateCountdown = () => {
+      const diff = targetTime - Date.now();
+      if (diff <= 0) {
+        grid.hidden = true;
+        startedBanner.hidden = false;
+        return false;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      if (daysEl) daysEl.textContent = String(days);
+      if (hoursEl) hoursEl.textContent = pad(hours);
+      if (minutesEl) minutesEl.textContent = pad(minutes);
+      if (secondsEl) secondsEl.textContent = pad(seconds);
+      return true;
+    };
+
+    if (updateCountdown()) {
+      const timer = setInterval(() => {
+        if (!updateCountdown()) clearInterval(timer);
+      }, 1000);
+    }
+  }
+</script>

@@ -1,0 +1,73 @@
+---
+import {
+  Wind,
+  Activity,
+  Shield,
+  Brain,
+  Smile,
+  HeartPulse,
+  Sparkles,
+} from 'lucide-astro';
+import { ACADEMY } from '../data/academy';
+import SwimDecor from './SwimDecor.astro';
+
+const iconMap = {
+  wind: Wind,
+  activity: Activity,
+  shield: Shield,
+  brain: Brain,
+  smile: Smile,
+  'heart-pulse': HeartPulse,
+} as const;
+---
+
+<section
+  id="natacion"
+  class="relative overflow-x-clip py-16 sm:py-24 bg-sky-50/60 border-b border-sky-100"
+>
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+    <SwimDecor
+      variant="fins"
+      class="hidden lg:block absolute top-0 left-4 w-24 opacity-90 -rotate-12"
+    />
+    <SwimDecor
+      variant="kickboard"
+      class="hidden lg:block absolute top-0 right-4 w-20 opacity-90 rotate-12"
+    />
+    <div class="mx-auto max-w-3xl text-center reveal-on-scroll">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
+        <Sparkles class="h-3.5 w-3.5" aria-hidden="true" />
+        Deporte completo para el verano
+      </span>
+      <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
+        ¿Por qué practicar natación este verano?
+      </h2>
+      <p class="mt-3 text-base text-slate-600 sm:text-lg">
+        Salud, alegría y seguridad acuática que acompañan toda la vida.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        ACADEMY.swimmingBenefits.map((benefit) => {
+          const Icon = iconMap[benefit.icon];
+          return (
+            <article class="reveal-on-scroll flex flex-col justify-between rounded-3xl border border-sky-100 bg-white p-6 shadow-xs transition hover:border-sky-300 hover:shadow-md">
+              <div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-navy to-brand-blue text-brand-sun shadow-sm">
+                  <Icon class="h-6 w-6" aria-hidden="true" />
+                </div>
+                <h3 class="mt-4 font-display text-lg font-extrabold text-brand-navy">
+                  {benefit.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  {benefit.description}
+                </p>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
